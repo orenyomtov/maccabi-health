@@ -1336,11 +1336,11 @@ export class MaccabiReaders {
   private async getAppointmentAuthentication(): Promise<string> {
     if (this.#appointmentAuthentication) return this.#appointmentAuthentication;
     const operation = "appointment-source";
-    // Exact public static asset observed in S4 record426. No source is evaluated or executed. The
+    // Exact public static asset, re-pinned 2026-12-12 after the 467.5c814e7c chunk was retired. No source is evaluated or executed. The
     // filename carries the bundle's content hash, so Maccabi's next frontend deploy retires this path
     // and every check below stops matching. That is the asset moving, not the portal failing and not a
     // bad argument, so all four raise SOURCE_MOVED: a retry cannot help and only a new pin can.
-    const response = await this.transport.request("/sonline/appointmentOrder/static/js/async/467.5c814e7c.js", { apiAuthorization: false });
+    const response = await this.transport.request("/sonline/appointmentOrder/static/js/async/319.9e0979f6.js", { apiAuthorization: false });
     // A gone asset is the predicted end of this pin; any other HTTP failure is the portal itself.
     if (response.status === 404 || response.status === 410) { await discard(response); throw new ReadOperationError("SOURCE_MOVED", operation, response.status); }
     if (!response.ok) { await discard(response); throw new ReadOperationError("UPSTREAM_HTTP", operation, response.status); }
